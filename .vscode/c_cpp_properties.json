@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "Uno (AVR)",
+            "compilerPath": "/opt/homebrew/bin/avr-gcc",
+            "compilerArgs": ["-mmcu=atmega328p"],
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/homebrew/opt/avr-gcc@9/avr/include"
+            ],
+            "defines": ["F_CPU=16000000UL", "__AVR_ATmega328P__"],
+            "cStandard": "c11"
+        }
+    ],
+    "version": 4
+}
