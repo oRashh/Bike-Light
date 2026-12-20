@@ -10,6 +10,20 @@
 void hal_init(void)
 {
     DDRB |= (1 << LIGHT_BIT);
-    DDRB 
+    DDRB &= ~(1 << BUTTON_BIT);
+    PORTD |= (1 << BUTTON_BIT);
+}
 
+bool hal_button_is_down(void)
+{
+    return (PIND & (1 << BUTTON_BIT)) == 0; //press puts it to 0 V
+}
+
+void hal_light_set(bool on)
+{
+    if (on) {
+        PORTB |= (1 << LIGHT_BIT);
+    } else {
+        PORTB &= ~(1 << LIGHT_BIT);
+    }
 }
