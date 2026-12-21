@@ -1,4 +1,4 @@
-#define F_CPU 16000000UL
+#include "hal.h"
 
 #include <avr/io.h>
 #include <util/delay.h>
@@ -6,16 +6,14 @@
 
 int main(void)
 {
-    const uint8_t leds = (1 << PB5) | (1 << PB1); // pins 13 and 9
-
+    hal_init();
 
     DDRB |= leds;
     PORTB |= (1 << PB5); 
 
     while (1) 
     {
-        PORTB ^= leds;
-        _delay_ms(500);
+        hal_ligh_set(hal_button_is_down()); //light is on while button is held
     }
     
 }

@@ -23,4 +23,4 @@ void light_init(light_t *light); //set the light to be on
 void light_short_press(light_t *light); //short press to go next mode
 void light_long_press(light_t *light); //long press light to turn on and off
 
-#endif
+#endif. 
