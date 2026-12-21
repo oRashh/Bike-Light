@@ -6,14 +6,20 @@
 
 int main(void)
 {
+    bool lit = false;
+    bool was_down = false;
+
     hal_init();
 
-    DDRB |= leds;
-    PORTB |= (1 << PB5); 
 
     while (1) 
     {
-        hal_ligh_set(hal_button_is_down()); //light is on while button is held
+        bool down = hal_button_is_down();
+        if (down && !was_down) {
+            lit = !lit;
+            hal_ligh_set(lit); //light is on while button is held
+        }
+        was_down = down;
     }
     
 }
